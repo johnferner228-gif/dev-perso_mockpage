@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coaching développement personnel — Transforme ta vie en 6 semaines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #ffffff;
+    }
+
+    /* ── Layout wrapper ── */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ── Section spacing ── */
+    section {
+      padding: 4rem 0;
+    }
+
+    /* ── Section labels ── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3F51B5;
+      margin-bottom: 1rem;
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      background: #ffffff;
+      text-align: center;
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    #hero h1 {
+      font-size: clamp(1.75rem, 5vw, 2.625rem); /* 28px → 42px */
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0d0d1a;
+      max-width: 640px;
+      margin: 0 auto 1.25rem;
+    }
+
+    #hero .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      color: #555577;
+      max-width: 520px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    /* ════════════════════════════════════════
+       PROBLÈME
+    ════════════════════════════════════════ */
+    #probleme {
+      background: #ffffff;
+    }
+
+    #probleme ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #probleme ul li {
+      position: relative;
+      padding-left: 2rem;
+      font-size: 1.0625rem;
+      color: #2c2c3e;
+    }
+
+    #probleme ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #3F51B5;
+      font-weight: 700;
+    }
+
+    /* ════════════════════════════════════════
+       SOLUTION
+    ════════════════════════════════════════ */
+    #solution {
+      background: #f8f8fc;
+    }
+
+    .solution-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .solution-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid #3F51B5;
+      font-size: 1rem;
+      color: #2c2c3e;
+      box-shadow: 0 1px 4px rgba(63, 81, 181, 0.07);
+    }
+
+    /* ════════════════════════════════════════
+       TÉMOIGNAGES
+    ════════════════════════════════════════ */
+    #temoignages {
+      background: #ffffff;
+    }
+
+    .temoignages-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    blockquote {
+      background: #eef0fb;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      border-left: none;
+    }
+
+    blockquote p {
+      font-size: 1rem;
+      color: #1a1a2e;
+      font-style: italic;
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+
+    blockquote cite {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-style: normal;
+      color: #3F51B5;
+    }
+
+    /* ════════════════════════════════════════
+       CTA
+    ════════════════════════════════════════ */
+    #cta {
+      background: #f8f8fc;
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #3F51B5;
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      background: #303f9f;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ════════════════════════════════════════
+       FAQ
+    ════════════════════════════════════════ */
+    #faq {
+      background: #ffffff;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details {
+      border: 1px solid #e0e3f5;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 1.125rem 1.25rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a1a2e;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #3F51B5;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] > summary::after {
+      transform: rotate(45deg);
+    }
+
+    details[open] > summary {
+      color: #3F51B5;
+      border-bottom: 1px solid #e0e3f5;
+    }
+
+    details p {
+      padding: 1.125rem 1.25rem;
+      font-size: 0.9375rem;
+      color: #3c3c55;
+      line-height: 1.75;
+      background: #fafafa;
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER minimal
+    ════════════════════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.8125rem;
+      color: #aaaacc;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* ════════════════════════════════════════
+       DESKTOP (≥ 640px)
+    ════════════════════════════════════════ */
+    @media (min-width: 640px) {
+      .solution-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .temoignages-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <span class="section-label">Coaching développement personnel</span>
+      <h1>Arrête de stagner. Construis enfin la vie que tu mérites — en moins de 6 semaines.</h1>
+      <p class="subtitle">Pour les 25-40 ans qui en ont marre d'essayer seuls et de retomber au même endroit.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROBLÈME — bullets à la 1ère personne
+       ============================================================ -->
+  <section id="probleme">
+    <div class="container">
+      <span class="section-label">Tu te reconnais ?</span>
+      <ul>
+        <li>J'ai lu des dizaines de livres, regardé des centaines de vidéos — et je suis exactement au même point qu'il y a deux ans.</li>
+        <li>Je sais ce que je devrais faire, mais je n'arrive pas à passer à l'action, ou je lâche au bout de quelques jours.</li>
+        <li>J'ai l'impression que les autres avancent et que moi je tourne en rond, sans comprendre ce qui me bloque vraiment.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOLUTION — ce qui change concrètement
+       ============================================================ -->
+  <section id="solution">
+    <div class="container">
+      <span class="section-label">Ce qui change avec moi</span>
+      <div class="solution-grid">
+        <p class="solution-card">On identifie ensemble, dès la première semaine, le vrai frein — pas le symptôme, la cause racine.</p>
+        <p class="solution-card">Tu reçois un plan d'action sur mesure : pas de théorie, des étapes précises calibrées à ta situation réelle.</p>
+        <p class="solution-card">On travaille en sessions courtes et intenses : pas besoin de tout réorganiser ta vie, juste d'agir au bon endroit.</p>
+        <p class="solution-card">Six semaines plus tard, tu as des résultats mesurables — une décision prise, un cap clair, une habitude qui tient.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TÉMOIGNAGES
+       ============================================================ -->
+  <section id="temoignages">
+    <div class="container">
+      <span class="section-label">Ils l'ont fait</span>
+      <div class="temoignages-grid">
+
+        <blockquote>
+          <p>
+            "En janvier je ne savais même plus pourquoi je me levais le matin — poste qui me pesait, relation bancale,
+            zéro énergie. En 5 semaines j'ai négocié une rupture conventionnelle, lancé ma première mission freelance
+            et retrouvé le sport. Ce n'est pas de la magie, c'est du concret, semaine après semaine."
+          </p>
+          <cite>— Thomas R., 34 ans, ex-responsable commercial reconverti consultant indépendant</cite>
+        </blockquote>
+
+        <blockquote>
+          <p>
+            "J'avais fait deux bilans de compétences qui n'avaient rien donné. Là, en 3 semaines on a mis le doigt
+            sur ce qui me retenait vraiment. J'ai eu ma première augmentation en 4 ans, et j'ai enfin posé mes limites
+            à la maison sans que ça parte en conflit. Mon entourage me demande ce qui m'est arrivé."
+          </p>
+          <cite>— Camille D., 38 ans, responsable marketing, mère de deux enfants</cite>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA BOUTON
+       ============================================================ -->
+  <section id="cta">
+    <div class="container">
+      <a href="#contact" class="btn-primary">Je veux changer maintenant</a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ — objections prix / temps / résultats / différence
+       ============================================================ -->
+  <section id="faq">
+    <div class="container">
+      <span class="section-label">Questions fréquentes</span>
+      <div class="faq-list">
+
+        <details>
+          <summary>C'est combien, et est-ce que ça vaut vraiment le coup ?</summary>
+          <p>
+            L'accompagnement est positionné comme un investissement ponctuel, pas un abonnement sans fin.
+            Pose-toi une seule question : combien te coûte chaque mois de plus à rester où tu es — en énergie,
+            en opportunités ratées, en estime de toi ? La plupart des clients récupèrent leur investissement
+            en argent ou en temps économisé avant la fin du programme. Un appel découverte gratuit te permet
+            de voir si c'est fait pour toi avant de t'engager.
+          </p>
+        </details>
+
+        <details>
+          <summary>Je manque déjà de temps — est-ce que je vais pouvoir suivre ?</summary>
+          <p>
+            Le programme est conçu pour des gens surchargés. Les sessions durent 45 minutes, le travail entre
+            les séances ne dépasse pas 20 minutes par jour — et uniquement sur ce qui a un impact direct.
+            Si tu as du temps pour scroller, tu as du temps pour ça.
+          </p>
+        </details>
+
+        <details>
+          <summary>Et si je ne vois pas de résultats concrets ?</summary>
+          <p>
+            Les résultats sont définis avec toi dès la première session — pas des objectifs vagues,
+            des indicateurs précis qu'on mesure ensemble. Si à mi-parcours tu n'avances pas dans la bonne
+            direction, on ajuste le plan immédiatement. Tu ne paies pas pour du contenu : tu paies pour
+            un résultat, et c'est comme ça qu'on travaille.
+          </p>
+        </details>
+
+        <details>
+          <summary>En quoi c'est différent des coachs que j'ai déjà vus ou des formations que j'ai faites ?</summary>
+          <p>
+            La plupart des formations te donnent des outils génériques et te laissent te débrouiller.
+            La plupart des coachs t'écoutent sans te challenger vraiment. Ici, on creuse, on dit les choses
+            clairement — même celles qui font un peu mal — et chaque action que tu poses est choisie pour
+            ton cas précis, pas pour une persona imaginaire. Tu n'es pas un élève, tu es quelqu'un qui avance.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>&copy; 2026 — Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>
